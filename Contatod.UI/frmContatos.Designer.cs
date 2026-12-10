@@ -1,6 +1,6 @@
 ﻿namespace Contatod.UI
 {
-    partial class Form1
+    partial class frmContatos
     {
         /// <summary>
         ///  Required designer variable.

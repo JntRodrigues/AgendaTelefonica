@@ -6,4 +6,8 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\Contatos.Application\Contatos.Application.csproj" />
+  </ItemGroup>
+
 </Project>

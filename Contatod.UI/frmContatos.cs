@@ -1,8 +1,8 @@
 namespace Contatod.UI
 {
-    public partial class Form1 : Form
+    public partial class frmContatos : Form
     {
-        public Form1()
+        public frmContatos()
         {
             InitializeComponent();
         }
