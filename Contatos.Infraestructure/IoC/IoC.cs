@@ -1,55 +1,28 @@
-﻿// Arquivo: SenacStore.Infrastructure.IoC.IoC.cs
-// Finalidade: container IoC(Inverse of Control) muito simples (fábricas estáticas) que centraliza
-// a criação do cliente HTTP e fornece instâncias dos serviços usados pela UI.
+// Arquivo: Contatos.Infrastructure\IoC\IoC.cs
+// Propósito: um único lugar que monta os serviços.
 
-using SenacStore.Application.Interfaces;
-using SenacStore.Infrastructure.Services;
+using Contatos.Application.Interfaces;
+using Contatos.Infrastructure.Services;
 
-namespace SenacStore.Infrastructure.IoC
+namespace Contatos.Infrastructure.IoC;
+
+public static class IoC
 {
-    // Classe estática usada como ponto único para obter dependências (serviços)
-    public static class IoC
+    // Um só ApiClient (e um só HttpClient) compartilhado por todos os serviços
+    private static ApiClient? _api;
+
+    private static ApiClient Api =>
+        _api ?? throw new InvalidOperationException(
+            "Chame IoC.Configure antes de criar os serviços.");
+
+    // Chamado uma vez no Program.cs, com os dados do appsettings.json
+    public static void Configure(string baseUrl, int timeoutSegundos)
     {
-        // Cliente HTTP compartilhado por todos os serviços (criado em Configure)
-        private static ApiClient? _api;
+        _api = new ApiClient(baseUrl, timeoutSegundos);
+    }
 
-        private static ApiClient Api =>
-            _api ?? throw new InvalidOperationException(
-                "O IoC ainda não foi configurado. Chame IoC.Configure antes de criar os serviços.");
-
-        // Método público chamado na inicialização da aplicação com os dados do appsettings.json
-        public static void Configure(string baseUrl, int timeoutSegundos)
-        {
-            _api = new ApiClient(baseUrl, timeoutSegundos);
-        }
-
-        // ---------- Fábricas de serviço ----------
-        // Cada método retorna uma nova instância do serviço, usando o mesmo ApiClient
-        // (é ele que guarda o token do usuário logado).
-
-        public static IAuthService AuthService()
-        {
-            return new AuthService(Api);
-        }
-
-        public static IUsuarioService UsuarioService()
-        {
-            return new UsuarioService(Api);
-        }
-
-        public static ITipoUsuarioService TipoUsuarioService()
-        {
-            return new TipoUsuarioService(Api);
-        }
-
-        public static IProdutoService ProdutoService()
-        {
-            return new ProdutoService(Api);
-        }
-
-        public static ICategoriaService CategoriaService()
-        {
-            return new CategoriaService(Api);
-        }
+    public static IContatoService ContatoService()
+    {
+        return new ContatoService(Api);
     }
 }

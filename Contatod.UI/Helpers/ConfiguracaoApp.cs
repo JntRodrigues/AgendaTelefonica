@@ -1,13 +1,10 @@
-﻿// Arquivo: SenacStore.UI\Helpers\ConfiguracaoApp.cs
+﻿// Arquivo: Contatos.UI\Helpers\ConfiguracaoApp.cs
 // Propósito: lê o appsettings.json que fica ao lado do executável.
 // Assim a URL da API muda sem precisar recompilar o projeto.
 
-using System;
-using System.Collections.Generic;
-using System.IO;
 using System.Text.Json;
 
-namespace SenacStore.UI.Helpers
+namespace Contatos.UI.Helpers
 {
     public class ConfiguracaoApp
     {

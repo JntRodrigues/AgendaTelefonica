@@ -13,4 +13,8 @@
     <ProjectReference Include="..\Contatos.Infraestructure\Contatos.Infraestructure.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <None Update="appsettings.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
 </Project>

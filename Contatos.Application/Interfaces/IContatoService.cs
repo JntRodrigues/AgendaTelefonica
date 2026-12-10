@@ -1,19 +1,13 @@
-﻿using Contatos.Domain.Entities;
+using Contatos.Domain.Entities;
 
-namespace Contatos.Application.Interfaces
+namespace Contatos.Application.Interfaces;
+
+// Contrato: diz O QUE dá para fazer com contatos, sem dizer COMO.
+public interface IContatoService
 {
-    public interface IContatoService
-    {
-        Task<List<Contato>> ObterTodosAsync();
-
-        Task<Contato?> ObterPorIdAsync(int id);
-
-        Task<Contato> CriarAsync(Contato contato);
-
-        Task AtualizarAsync(Contato contato);
-
-        Task DeletarAsync(int id);
-            
-
-    }
+    Task<List<Contato>> ObterTodosAsync();
+    Task<Contato?> ObterPorIdAsync(int id);
+    Task<Contato> CriarAsync(Contato contato);
+    Task AtualizarAsync(Contato contato);
+    Task DeletarAsync(int id);
 }

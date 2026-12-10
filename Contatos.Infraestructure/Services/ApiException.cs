@@ -1,8 +1,8 @@
-﻿// Arquivo: SenacStore.Infrastructure\Services\ApiException.cs
+﻿// Arquivo: Contatos.Infrastructure\Services\ApiException.cs
 // Propósito: representa qualquer falha ao falar com a API.
 // A propriedade Message já traz um texto amigável, pronto para mostrar ao usuário.
 
-namespace SenacStore.Infrastructure.Services
+namespace Contatos.Infrastructure.Services
 {
     public class ApiException : Exception
     {

@@ -1,4 +1,4 @@
-﻿// Arquivo: SenacStore.Infrastructure\Services\ApiClient.cs
+﻿// Arquivo: Contatos.Infrastructure\Services\ApiClient.cs
 // Propósito: único ponto do sistema que faz requisições HTTP.
 // Monta as requisições, converte JSON e transforma qualquer falha em ApiException.
 
@@ -6,9 +6,9 @@ using System.Net;
 using System.Net.Http.Headers;
 using System.Text;
 using System.Text.Json;
-using SenacStore.Application.DTOs;
+using Contatos.Application.DTOs;
 
-namespace SenacStore.Infrastructure.Services
+namespace Contatos.Infrastructure.Services
 {
     public class ApiClient
     {
@@ -27,7 +27,6 @@ namespace SenacStore.Infrastructure.Services
                 Timeout = TimeSpan.FromSeconds(timeoutSegundos)
             };
         }
-
 
         // GET: devolve o JSON da resposta convertido para T.
         public async Task<T?> GetAsync<T>(string rota)
@@ -139,7 +138,7 @@ namespace SenacStore.Infrastructure.Services
             return status switch
             {
                 HttpStatusCode.BadRequest => "A API recusou os dados enviados. Confira os campos.",
-                HttpStatusCode.Unauthorized => "Sua sessão expirou. Faça login novamente.",
+                HttpStatusCode.Unauthorized => "A API recusou o acesso (não autorizado).",
                 HttpStatusCode.Forbidden => "Você não tem permissão para esta operação.",
                 HttpStatusCode.NotFound => "Registro não encontrado.",
                 HttpStatusCode.Conflict => "A operação conflita com outros registros.",
